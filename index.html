@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen: La Independencia de México</title>
+    <style>
+        :root {
+            --primary-color: #1a5276; /* Azul profundo */
+            --secondary-color: #c0392b; /* Rojo */
+            --accent-color: #f1c40f; /* Amarillo/Dorado */
+            --bg-color: #f4f6f7;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --border-color: #bdc3c7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            border-top: 10px solid var(--primary-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 20px;
+        }
+
+        h1 { color: var(--primary-color); margin-bottom: 10px; }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #fff;
+            background-color: var(--primary-color);
+            padding: 8px 15px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .question-block {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+
+        .question-block:hover { box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 15.5px;
+        }
+
+        .options-list { list-style: none; }
+        .option-item { margin: 8px 0; }
+        .option-item label {
+            display: block;
+            padding: 10px 15px;
+            background: #f8f9f9;
+            border: 1px solid #ebedef;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .option-item label:hover { background: #eaeded; }
+        .option-item input { margin-right: 10px; }
+
+        .fill-blank-input, .relation-select {
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 15px;
+        }
+        
+        .fill-blank-input { width: 160px; text-align: center; border-bottom: 3px solid var(--primary-color); }
+        .relation-select { width: 100%; margin-top: 5px; }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #154360; }
+        .btn-submit:disabled { background-color: #7f8c8d; cursor: not-allowed; }
+
+        /* RESULTADOS */
+        #result-section {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 10px;
+            background-color: #fff;
+            border: 3px solid var(--primary-color);
+        }
+
+        .score-box {
+            text-align: center;
+            padding: 20px;
+            background-color: #fbfcfc;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .score-number { font-size: 54px; font-weight: bold; color: var(--primary-color); }
+
+        .feedback-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border-left: 6px solid #ccc;
+        }
+        .feedback-correct { background-color: #e8f8f5; border-left-color: #2ecc71; }
+        .feedback-incorrect { background-color: #fadbd8; border-left-color: var(--secondary-color); }
+
+        .feedback-header { font-weight: bold; margin-bottom: 5px; font-size: 16px; }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .badge-correct { background-color: #2ecc71; }
+        .badge-incorrect { background-color: var(--secondary-color); }
+
+        .feedback-text {
+            font-size: 14.5px;
+            margin-top: 8px;
+            background: rgba(255,255,255,0.6);
+            padding: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Examen de Historia: Independencia de México</h1>
+        <p>Demuestra tus conocimientos sobre la gesta heroica que dio libertad a nuestro país.</p>
+    </header>
+
+    <form id="quizForm">
+        <!-- SECCIÓN I: OPCIÓN MÚLTIPLE -->
+        <div class="section-title">Sección I: Opción Múltiple</div>
+
+        <div class="question-block">
+            <div class="question-text">1. ¿En qué fecha ocurrió el Grito de Dolores que dio inicio a la Guerra de Independencia?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q1" value="A"> A) 20 de noviembre de 1910</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="B"> B) 16 de septiembre de 1810</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="C"> C) 5 de mayo de 1862</label></li>
+                <li class="option-item"><label><input type="radio" name="q1" value="D"> D) 27 de septiembre de 1821</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">2. ¿Con qué título o apodo histórico se le conoce a José María Morelos y Pavón?</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q2" value="A"> A) El Benemérito de las Américas</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="B"> B) El Centauro del Norte</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="C"> C) El Siervo de la Nación</label></li>
+                <li class="option-item"><label><input type="radio" name="q2" value="D"> D) El Padre de la Patria</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">3. Batalla en la que los insurgentes derrotaron a los realistas cerca de la Ciudad de México, pero Hidalgo decidió inexplicablemente retirarse en lugar de tomar la capital:</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q3" value="A"> A) Batalla del Puente de Calderón</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="B"> B) Toma de la Alhóndiga de Granaditas</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="C"> C) Batalla de Puebla</label></li>
+                <li class="option-item"><label><input type="radio" name="q3" value="D"> D) Batalla del Monte de las Cruces</label></li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN II: VERDADERO O FALSO -->
+        <div class="section-title">Sección II: Verdadero o Falso</div>
+
+        <div class="question-block">
+            <div class="question-text">4. Juan José de los Reyes Martínez Amaro, conocido como "El Pípila", se colocó una losa en la espalda para incendiar la puerta de la Alhóndiga de Granaditas.</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q4" value="VERDADERO"> Verdadero</label></li>
+                <li class="option-item"><label><input type="radio" name="q4" value="FALSO"> Falso</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">5. El estandarte que tomó Miguel Hidalgo al iniciar el movimiento en Atotonilco tenía la imagen de la Virgen de Guadalupe.</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q5" value="VERDADERO"> Verdadero</label></li>
+                <li class="option-item"><label><input type="radio" name="q5" value="FALSO"> Falso</label></li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">6. La consumación de la Independencia de México se logró formalmente mediante la firma del Tratado de Guadalupe Hidalgo.</div>
+            <ul class="options-list">
+                <li class="option-item"><label><input type="radio" name="q6" value="VERDADERO"> Verdadero</label></li>
+                <li class="option-item"><label><input type="radio" name="q6" value="FALSO"> Falso</label></li>
+            </ul>
+        </div>
+
+        <!-- SECCIÓN III: RELACIÓN DE PERSONAJES -->
+        <div class="section-title">Sección III: Relación de Personajes</div>
+        
+        <div class="question-block">
+            <div class="question-text">7. Rey de España durante el inicio de la guerra; los primeros insurgentes justificaban el levantamiento argumentando que gobernarían en su nombre mientras estuviera prisionero de Napoleón.</div>
+            <select class="relation-select" id="q7">
+                <option value="">-- Selecciona un personaje --</option>
+                <option value="ITURBIDE">Agustín de Iturbide</option>
+                <option value="FERNANDO">Fernando VII</option>
+                <option value="CALLEJA">Félix María Calleja</option>
+            </select>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">8. Líder del ejército realista que finalmente decidió pactar con Vicente Guerrero, redactó el Plan de Iguala y posteriormente se coronó como el primer emperador de México.</div>
+            <select class="relation-select" id="q8">
+                <option value="">-- Selecciona un personaje --</option>
+                <option value="ITURBIDE">Agustín de Iturbide</option>
+                <option value="FERNANDO">Fernando VII</option>
+                <option value="CALLEJA">Félix María Calleja</option>
+            </select>
+        </div>
+
+        <!-- SECCIÓN IV: COMPLETAR -->
+        <div class="section-title">Sección IV: Completar el Texto</div>
+
+        <div class="question-block">
+            <div class="question-text" style="line-height: 2.2;">
+                9. En 1813, José María Morelos convocó en el estado de Guerrero el Congreso de <input type="text" id="q9" class="fill-blank-input" placeholder="Ciudad (ej. Taxco)">, donde presentó el histórico documento llamado "Sentimientos de la Nación".
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text" style="line-height: 2.2;">
+                10. El encuentro histórico donde Agustín de Iturbide y Vicente Guerrero sellaron la paz y unieron sus tropas para formar el Ejército Trigarante se conoce simbólicamente como el Abrazo de <input type="text" id="q10" class="fill-blank-input" placeholder="Pueblo (ej. Iguala)">.
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="calcBtn" onclick="calificarExamen()">Entregar y Calificar</button>
+    </form>
+
+    <!-- SECCIÓN DE RESULTADOS -->
+    <div id="result-section">
+        <div class="score-box">
+            <h2>Puntuación Obtenida</h2>
+            <div class="score-number" id="final-score">0 / 10</div>
+            <div id="score-text" style="font-weight: bold; margin-top: 10px; font-size: 16px;"></div>
+        </div>
+        
+        <h3>Revisión y Retroalimentación</h3>
+        <div id="feedback-container"></div>
+    </div>
+</div>
+
+<script>
+    function calificarExamen() {
+        const respuestasCorrectas = {
+            q1: "B",
+            q2: "C",
+            q3: "D",
+            q4: "VERDADERO",
+            q5: "VERDADERO",
+            q6: "FALSO",
+            q7: "FERNANDO",
+            q8: "ITURBIDE",
+            q9: "CHILPANCINGO",
+            q10: "ACATEMPAN"
+        };
+
+        const nombresLegibles = {
+            "A": "Opción A", "B": "Opción B", "C": "Opción C", "D": "Opción D",
+            "VERDADERO": "Verdadero", "FALSO": "Falso",
+            "FERNANDO": "Fernando VII",
+            "ITURBIDE": "Agustín de Iturbide",
+            "CALLEJA": "Félix María Calleja"
+        };
+
+        const textosRetroalimentacion = {
+            q1: "El Grito de Dolores ocurrió la madrugada del 16 de septiembre de 1810, cuando el cura Hidalgo llamó al pueblo a levantarse en armas en Guanajuato.",
+            q2: "Morelos adoptó el título de 'Siervo de la Nación' debido a su humildad y vocación, rechazando ser llamado 'Alteza Serenísima'.",
+            q3: "En el Monte de las Cruces (octubre de 1810), los insurgentes ganaron, pero Hidalgo decidió retroceder en lugar de atacar la capital, cambiando el rumbo de la guerra.",
+            q4: "¡Correcto! El Pípila se protegió la espalda con una gran piedra plana para evitar los disparos mientras prendía fuego a la puerta de la Alhóndiga, una fortaleza clave.",
+            q5: "Hidalgo tomó un lienzo de la Virgen de Guadalupe en el santuario de Atotonilco. Fue el primer gran estandarte que unificó a campesinos e indígenas.",
+            q6: "Falso. Los Tratados de Guadalupe Hidalgo (1848) cedieron territorio a EE.UU. La Independencia se firmó con los Tratados de Córdoba en 1821.",
+            q7: "Fernando VII era el rey español. Ante la invasión de Napoleón, la primera fase insurgente peleaba pidiendo autonomía pero reconociendo la corona de Fernando.",
+            q8: "Iturbide, tras perseguir años a los insurgentes, comprendió que el conflicto no tenía fin bélico. Pactó con Guerrero y formuló el Plan de Iguala.",
+            q9: "El Congreso de Chilpancingo (también llamado Congreso de Anáhuac) fue vital porque allí Morelos leyó los 'Sentimientos de la Nación', declarando la independencia absoluta.",
+            q10: "El Abrazo de Acatempan (ocurrido a principios de 1821) es el evento que simboliza la reconciliación entre realistas e insurgentes."
+        };
+
+        let aciertos = 0;
+        let htmlFeedback = "";
+        const form = document.getElementById('quizForm');
+
+        const getRadio = (name) => {
+            const r = form.elements[name];
+            for (let i = 0; i < r.length; i++) { if (r[i].checked) return r[i].value; }
+            return "";
+        };
+
+        // Recolección y limpieza de respuestas (Se quitan acentos para la pregunta 9 en caso de que escriban "Chilpancingo" o "CHILPANCINGO")
+        const removeAccents = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+        const respuestasUsuario = {
+            q1: getRadio('q1').toUpperCase(),
+            q2: getRadio('q2').toUpperCase(),
+            q3: getRadio('q3').toUpperCase(),
+            q4: getRadio('q4').toUpperCase(),
+            q5: getRadio('q5').toUpperCase(),
+            q6: getRadio('q6').toUpperCase(),
+            q7: document.getElementById('q7').value.toUpperCase(),
+            q8: document.getElementById('q8').value.toUpperCase(),
+            q9: removeAccents(document.getElementById('q9').value.trim().toUpperCase()),
+            q10: removeAccents(document.getElementById('q10').value.trim().toUpperCase())
+        };
+
+        // Generar feedback interactivo
+        for (let i = 1; i <= 10; i++) {
+            let key = 'q' + i;
+            let respondido = respuestasUsuario[key];
+            let correcto = respuestasCorrectas[key];
+            let esCorrecto = (respondido === correcto);
+
+            if (esCorrecto) aciertos++;
+
+            let claseColor = esCorrecto ? "feedback-correct" : "feedback-incorrect";
+            let stringBadge = esCorrecto ? '<span class="badge badge-correct">Correcto</span>' : '<span class="badge badge-incorrect">Incorrecto</span>';
+            
+            // Mostrar texto legible
+            let muestraUsuario = nombresLegibles[respondido] || respondido || "[Sin responder]";
+            let muestraCorrecto = nombresLegibles[correcto] || correcto;
+
+            htmlFeedback += `
+                <div class="feedback-item ${claseColor}">
+                    <div>${stringBadge}</div>
+                    <div class="feedback-header">Pregunta ${i}:</div>
+                    <div><strong>Tu respuesta:</strong> ${muestraUsuario}</div>
+                    ${!esCorrecto ? `<div><strong>La respuesta correcta era:</strong> ${muestraCorrecto}</div>` : ''}
+                    <div class="feedback-text"><strong>Retroalimentación:</strong> ${textosRetroalimentacion[key]}</div>
+                </div>
+            `;
+        }
+
+        document.getElementById('final-score').innerHTML = `${aciertos} / 10`;
+
+        let mensajeFinal = "";
+        if (aciertos === 10) mensajeFinal = "¡Felicidades! Tienes un conocimiento perfecto de nuestra historia.";
+        else if (aciertos >= 7) mensajeFinal = "¡Buen trabajo! Conoces bastante bien los eventos clave de la Independencia.";
+        else if (aciertos >= 5) mensajeFinal = "Aprobado de panzazo. Te recomiendo repasar un poco más las fechas y personajes.";
+        else mensajeFinal = "No te desanimes. Lee la retroalimentación de abajo y vuelve a intentarlo.";
+        
+        document.getElementById('score-text').innerHTML = mensajeFinal;
+        document.getElementById('feedback-container').innerHTML = htmlFeedback;
+
+        // Mostrar sección de resultados y bajar la pantalla
+        const resultDiv = document.getElementById('result-section');
+        resultDiv.style.display = "block";
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+
+        document.getElementById('calcBtn').innerText = "Examen Evaluado";
+        document.getElementById('calcBtn').disabled = true;
+    }
+</script>
+
+</body>
+</html>
